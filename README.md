@@ -50,14 +50,15 @@ data/     file dei segnali (generati, NON versionati)
 
 - [x] Struttura del progetto
 - [x] Modulo `divide_by`
-- [ ] Modulo `accumulator`
-- [ ] Modulo `fifo`
-- [ ] Modulo `multiadder`
-- [ ] Top-level `filter_ma`
-- [ ] Testbench
-- [ ] Verifica a NFIFO = 32, 64, 128
-- [ ] Analisi SNR in MATLAB
+- [x] Modulo `accumulator`
+- [x] Modulo `fifo`
+- [x] Modulo `multiadder`
+- [x] Top-level `filter_ma`
+- [x] Testbench (4 moduli + `tb_filter_ma`)
+- [x] Script MATLAB (generazione segnale + analisi SNR)
+- [x] Verifica a NFIFO = 32, 64, 128 in Vivado
+- [x] Analisi SNR in MATLAB e commento finale
 
 ## Autore
 
-Daniele — matricola 945269
+Daniele Maccagnan — 945269
