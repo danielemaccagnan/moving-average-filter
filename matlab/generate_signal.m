@@ -1,33 +1,26 @@
 % generate_signal.m
-% Genera un segnale di test (seno + rumore gaussiano), lo quantizza a Nb bit
-% CON SEGNO e lo salva in mysignal.txt come stringhe binarie (complemento a 2),
-% un campione per riga, MSB a sinistra. E' il formato letto da tb_filter_ma.vhd.
-
-clear; clc;
-
-Nb        = 8;        % bit per campione
-NFIFO     = 64;       % finestra della media mobile (usa 32, 64, 128)
-Nsamples  = 2048;     % numero di campioni
-fs        = 1000;     % frequenza di campionamento [Hz]
-f0        = 20;       % frequenza del segnale utile [Hz]
-A         = 60;       % ampiezza del segnale (in livelli, < 127)
-noise_std = 30;       % deviazione standard del rumore (in livelli)
+rng(0);               % fissa il rumore: stesso segnale nei tre casi
+Nb        = 8;
+NFIFO     = 128;       % <-- questo lo cambierai: 32, poi 64, poi 128
+Nsamples  = 2048;
+fs        = 1000;
+f0        = 20;
+A         = 60;
+noise_std = 30;
 
 n     = (0:Nsamples-1).';
-clean = A*sin(2*pi*f0*n/fs);            % segnale utile
-noise = noise_std*randn(Nsamples,1);    % rumore
+clean = A*sin(2*pi*f0*n/fs);
+noise = noise_std*randn(Nsamples,1);
 x     = clean + noise;
 
-% quantizzazione con segno: interi in [-2^(Nb-1), 2^(Nb-1)-1] con saturazione
-qmax =  2^(Nb-1)-1;   %  +127
-qmin = -2^(Nb-1);     %  -128
+qmax =  2^(Nb-1)-1;
+qmin = -2^(Nb-1);
 xq   = min(max(round(x), qmin), qmax);
 
-% scrittura in complemento a 2 (Nb bit)
 fid = fopen('mysignal.txt','w');
 for k = 1:Nsamples
     v = xq(k);
-    if v < 0, v = v + 2^Nb; end         % complemento a 2
+    if v < 0, v = v + 2^Nb; end
     fprintf(fid, '%s\n', dec2bin(v, Nb));
 end
 fclose(fid);
