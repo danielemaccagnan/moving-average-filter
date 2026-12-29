@@ -1,4 +1,4 @@
-# ─── Xilinx Vivado: file generati automaticamente (NON versionare) ───
+# Xilinx Vivado
 *.jou
 *.log
 *.str
@@ -17,16 +17,15 @@ usage_statistics_webtalk.*
 webtalk*.jou
 webtalk*.log
 
-# ─── MATLAB ───
+# MATLAB
 *.asv
 *.mat
 slprj/
 
-# ─── Segnali generati (grossi e ricreabili) ───
-data/*.txt
-data/*.dat
+# Cartella di lavoro di run_vivado.bat
+sim/build/
 
-# ─── Sistema operativo / editor ───
+# Sistema operativo / editor
 Thumbs.db
 .DS_Store
 .vscode/

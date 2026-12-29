@@ -1,4 +1,3 @@
--- tb_multiadder.vhd - testbench del modulo multiadder (combinatorio)
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -24,13 +23,15 @@ begin
                      port map (x_new, x_old, acc, y);
 
     stim : process begin
-        -- y = x_new - x_old + acc
         x_new <= to_signed(100, Nb); x_old <= to_signed(20, Nb); acc <= to_signed(500, Nacc);
-        wait for 20 ns;   -- atteso: 100 - 20 + 500 = 580
+        wait for 20 ns;
+        assert y = 580 report "atteso 580" severity error;
         x_new <= to_signed(-50, Nb); x_old <= to_signed(30, Nb); acc <= to_signed(200, Nacc);
-        wait for 20 ns;   -- atteso: -50 - 30 + 200 = 120
+        wait for 20 ns;
+        assert y = 120 report "atteso 120" severity error;
         x_new <= to_signed(10, Nb);  x_old <= to_signed(-40, Nb); acc <= to_signed(0, Nacc);
-        wait for 20 ns;   -- atteso: 10 - (-40) + 0 = 50
+        wait for 20 ns;
+        assert y = 50 report "atteso 50" severity error;
         report "fine tb_multiadder" severity note; wait;
     end process;
 end test;

@@ -1,15 +1,3 @@
--------------------------------------------------------------------------------
--- filter_ma.vhd  (TOP-LEVEL)
--- Filtro a media mobile: collega i quattro sotto-moduli.
---
---   din=x[n] --> [fifo] --> x[n-NFIFO]
---        \                        |
---         \--> [multiadder: x[n]-x[n-NFIFO]+S[n-1]] --> [accumulator] --> S[n]
---                                                             |
---                                                        [divide_by] --> y[n]=dout
---
--- Progetto: Moving Average Filter - Informatica Industriale
--------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -17,14 +5,14 @@ use IEEE.NUMERIC_STD.ALL;
 entity filter_ma is
     generic (
         Nb        : integer := 8;
-        log2NFIFO : integer := 6      -- NFIFO = 64. Cambiare in 5 (=32) e 7 (=128)
+        log2NFIFO : integer := 6
     );
     port (
         clk  : in  std_logic;
-        rst  : in  std_logic;                          -- reset sincrono, attivo basso
+        rst  : in  std_logic;
         en   : in  std_logic;
-        din  : in  signed(Nb-1 downto 0);              -- campione in ingresso x[n]
-        dout : out signed(Nb+log2NFIFO-1 downto 0)     -- uscita filtrata y[n]
+        din  : in  signed(Nb-1 downto 0);
+        dout : out signed(Nb+log2NFIFO-1 downto 0)
     );
 end filter_ma;
 

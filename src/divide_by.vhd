@@ -1,11 +1,3 @@
--------------------------------------------------------------------------------
--- divide_by.vhd
--- Divisione per NFIFO = 2^log2NFIFO tramite shift a destra.
--- Su un tipo SIGNED shift_right e' ARITMETICO (replica il bit di segno),
--- quindi la divisione resta corretta anche con somma negativa.
---
--- Progetto: Moving Average Filter - Informatica Industriale
--------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -13,14 +5,14 @@ use IEEE.NUMERIC_STD.ALL;
 entity divide_by is
     generic (
         Nb        : integer := 8;
-        log2NFIFO : integer := 6    -- divide per 2^log2NFIFO
+        log2NFIFO : integer := 6
     );
     port (
         clk     : in  std_logic;
-        rst     : in  std_logic;                          -- reset sincrono, attivo basso
+        rst     : in  std_logic;
         en      : in  std_logic;
-        datain  : in  signed(Nb+log2NFIFO-1 downto 0);    -- somma accumulata S[n]
-        dataout : out signed(Nb+log2NFIFO-1 downto 0)     -- media = S[n] / 2^log2NFIFO
+        datain  : in  signed(Nb+log2NFIFO-1 downto 0);
+        dataout : out signed(Nb+log2NFIFO-1 downto 0)
     );
 end divide_by;
 

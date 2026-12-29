@@ -1,4 +1,3 @@
--- tb_divide_by.vhd  - testbench del modulo divide_by
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
@@ -7,7 +6,7 @@ entity tb_divide_by is end tb_divide_by;
 
 architecture test of tb_divide_by is
     constant Nb        : integer := 8;
-    constant log2NFIFO : integer := 6;             -- divide per 64
+    constant log2NFIFO : integer := 6;
     constant Nacc      : integer := Nb + log2NFIFO;
     signal clk, rst, en : std_logic := '0';
     signal datain, dataout : signed(Nacc-1 downto 0) := (others => '0');
@@ -33,10 +32,14 @@ begin
     stim : process begin
         rst <= '0'; en <= '0'; wait for 25 ns;
         rst <= '1'; en <= '1';
-        datain <= to_signed(64,   Nacc); wait for 20 ns;   -- 64/64  =  1
-        datain <= to_signed(640,  Nacc); wait for 20 ns;   -- 640/64 = 10
-        datain <= to_signed(-128, Nacc); wait for 20 ns;   -- -128/64 = -2
+        datain <= to_signed(64,   Nacc); wait for 20 ns;
+        assert dataout = 1 report "atteso 1" severity error;
+        datain <= to_signed(640,  Nacc); wait for 20 ns;
+        assert dataout = 10 report "atteso 10" severity error;
+        datain <= to_signed(-128, Nacc); wait for 20 ns;
+        assert dataout = -2 report "atteso -2" severity error;
         datain <= to_signed(0,    Nacc); wait for 20 ns;
+        assert dataout = 0 report "atteso 0" severity error;
         report "fine tb_divide_by" severity note;
         stop <= true; wait;
     end process;

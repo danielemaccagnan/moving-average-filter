@@ -1,4 +1,4 @@
-# Moving Average Filter — Informatica Industriale
+# Moving Average Filter - Informatica Industriale
 
 Progetto del corso di **Informatica Industriale** (FPGA Design), Università degli
 Studi di Milano-Bicocca.
@@ -37,28 +37,37 @@ Il modulo top-level `filter_ma` è composto da quattro sotto-moduli:
 src/      sorgenti VHDL del design
 sim/      testbench VHDL
 matlab/   script MATLAB (generazione segnale + rumore, confronto uscite)
-docs/     specifica e appunti
-data/     file dei segnali (generati, NON versionati)
+docs/     relazione in 4 slide e grafici
+data/     segnale di ingresso e uscite del filtro (32, 64, 128)
 ```
 
 ## Strumenti
 
-- **Xilinx Vivado** — simulazione e sintesi
-- **MATLAB** — generazione del segnale con rumore e confronto delle uscite
+- **Xilinx Vivado** (xsim) - simulazione
+- **MATLAB** - generazione del segnale e analisi delle uscite
 
-## Avanzamento
+## Come rifare le prove
 
-- [x] Struttura del progetto
-- [x] Modulo `divide_by`
-- [x] Modulo `accumulator`
-- [x] Modulo `fifo`
-- [x] Modulo `multiadder`
-- [x] Top-level `filter_ma`
-- [x] Testbench (4 moduli + `tb_filter_ma`)
-- [x] Script MATLAB (generazione segnale + analisi SNR)
-- [x] Verifica a NFIFO = 32, 64, 128 in Vivado
-- [x] Analisi SNR in MATLAB e commento finale
+1. Con Vivado su Windows: doppio clic su `sim/run_vivado.bat`. Lancia i testbench
+   dei moduli e il filtro con NFIFO = 32, 64 e 128, e scrive le uscite in `data/`.
+   Se Vivado è in un'altra cartella, cambiare `VIVADO_BIN` all'inizio del file.
+2. In MATLAB, dalla cartella `matlab/`: lanciare `analyze_output`.
+   Controlla che l'uscita sia la media mobile esatta, calcola l'SNR e salva i grafici.
+
+`data/mysignal.txt` è il segnale usato per i risultati. `generate_signal.m` ne crea
+uno nuovo solo se il file non c'è: il rumore cambia, quindi vanno rifatte tutte le prove.
+
+## Risultati
+
+| NFIFO | guadagno sul seno | SNR ingresso | SNR uscita | miglioramento |
+|-------|-------------------|--------------|------------|---------------|
+| 32    | +0.45             | 3.03 dB      | 11.11 dB   | 8.1 dB        |
+| 64    | -0.19             | 3.03 dB      | 7.53 dB    | 4.5 dB        |
+| 128   | +0.12             | 3.01 dB      | 6.73 dB    | 3.7 dB        |
+
+Uscite simulate con Vivado 2025.2 (xsim) e analizzate in MATLAB R2026b.
+Il progetto è verificato in simulazione, non su scheda.
 
 ## Autore
 
-Daniele Maccagnan — 945269
+Daniele Maccagnan - matricola 945269
